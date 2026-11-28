@@ -1,0 +1,50 @@
+{
+  "introPage": {
+    "showIntroPage": true,
+    "title": "Semana 3 — Eletroquímica no ENEM (Pré-Enem Digit@l MT)",
+    "introduction": "Resolva 3 itens oficiais do ENEM (Fácil, Médio e Difícil) com feedback formativo de distratores."
+  },
+  "progressType": "dots",
+  "passPercentage": 67,
+  "questions": [
+    {
+      "library": "H5P.MultiChoice 1.16",
+      "params": {
+        "question": "<p><strong>[ENEM 2022 • Q103 • Fácil • C7/H25]</strong> O grande risco envolvido no emprego indiscriminado do ozônio (O₃) na descontaminação de ambientes deve-se à sua ação química como:</p>",
+        "answers": [
+          { "text": "A) catalisador.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: catalisadores não são consumidos; o O₃ sofre redução na reação." } },
+          { "text": "B) oxidante.", "correct": true, "tipsAndFeedback": { "chosenFeedback": "Correta! O O₃ possui alto potencial de redução, sendo um forte agente oxidante." } },
+          { "text": "C) redutor.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: redutores cedem elétrons; o ozônio captura elétrons avidamente." } },
+          { "text": "D) ácido.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: O₃ é substância simples e não libera íons H⁺." } },
+          { "text": "E) base.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: sua toxicidade não decorre de caráter alcalino, mas oxidativo." } }
+        ]
+      }
+    },
+    {
+      "library": "H5P.MultiChoice 1.16",
+      "params": {
+        "question": "<p><strong>[ENEM 2022 • Q112 • Médio • C5/H18]</strong> A deposição de filmes finos nanocerâmicos de zircônia (ZrO₂) e alumina (Al₂O₃) sobre estruturas de aço protege contra a corrosão com base no(a):</p>",
+        "answers": [
+          { "text": "A) proteção catódica, com metal fortemente redutor.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: ZrO₂ e Al₂O₃ são óxidos isolantes já oxidados." } },
+          { "text": "B) uso de metais de sacrifício.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: óxidos cerâmicos não sofrem oxidação preferencial." } },
+          { "text": "C) passivação do ferro pelo próprio óxido.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: a ferrugem é porosa e o revestimento citado usa óxidos de Zr e Al." } },
+          { "text": "D) efeito de barreira, impedindo contato com o agente oxidante.", "correct": true, "tipsAndFeedback": { "chosenFeedback": "Correta! Filmes cerâmicos inertes isolam fisicamente o ferro do O₂ e da água." } },
+          { "text": "E) galvanização com metais de menor potencial de redução.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: galvanização utiliza zinco metálico (Zn⁰)." } }
+        ]
+      }
+    },
+    {
+      "library": "H5P.MultiChoice 1.16",
+      "params": {
+        "question": "<p><strong>[ENEM 2025 • Q124 • Difícil • C5/H17]</strong> Dados E°red: Ag₂S/Ag (−0,69 V), O₂/H₂O (+1,23 V) e Al³⁺/Al (−1,68 V). Os valores de ΔE° para o escurecimento e o clareamento da prata são, respectivamente:</p>",
+        "answers": [
+          { "text": "A) +0,54 V e +2,37 V.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: não inverteu o sinal do ânodo no escurecimento e somou módulos no clareamento." } },
+          { "text": "B) +1,92 V e +0,99 V.", "correct": true, "tipsAndFeedback": { "chosenFeedback": "Correta! ΔE°₁ = (+1,23) − (−0,69) = +1,92 V; ΔE°₂ = (−0,69) − (−1,68) = +0,99 V." } },
+          { "text": "C) −0,15 V e +5,43 V.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: multiplicou indevidamente E° pelos coeficientes estequiométricos." } },
+          { "text": "D) +2,61 V e +1,29 V.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: multiplicou E° pelos coeficientes ao balancear os elétrons." } },
+          { "text": "E) +0,15 V e −1,29 V.", "correct": false, "tipsAndFeedback": { "chosenFeedback": "Incorreta: multiplicou E° por coeficientes e inverteu cátodo e ânodo." } }
+        ]
+      }
+    }
+  ]
+}

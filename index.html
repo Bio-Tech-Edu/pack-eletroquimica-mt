@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PACK Química — Semana 3: A Química da Faísca | Pré-Enem Digit@l MT</title>
+  <meta name="description" content="Roteiro de Aprendizagem Interativo (Padrão PACK/Plurall) sobre Eletroquímica, Oxirredução, Pilhas, Corrosão e Eletrólise — SEDUC-MT.">
+
+  <!-- CSS3 Modular Externo -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Biblioteca jsPDF via CDN confiável para PDF Dinâmico -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <!-- Módulos JavaScript Separados (ES6 Modules) -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-xapi-activity-id="https://pre-enem-digital-mt.edu.mt.gov.br/quimica/semana-03-eletroquimica"
+      data-xapi-activity-name="PACK Química Semana 3 - Eletroquímica">
+
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- Cabeçalho Institucional -->
+  <header class="site-header" role="banner">
+    <div class="container header-grid">
+      <div class="brand">
+        <span class="badge">SEDUC-MT • Pré-Enem Digit@l MT</span>
+        <h1>A Química da Faísca: Eletroquímica no Cotidiano</h1>
+        <p class="subtitle">Semana 3 (30/11 a 04/12/2026) • Padrão PACK (Visão do Estudante) • Preparação ENEM 2027</p>
+      </div>
+
+      <div class="a11y-controls" role="group" aria-label="Controles de acessibilidade">
+        <button type="button" id="btn-font-dec" class="btn-icon" aria-label="Diminuir fonte">A-</button>
+        <button type="button" id="btn-font-inc" class="btn-icon" aria-label="Aumentar fonte">A+</button>
+        <button type="button" id="btn-theme" class="btn-icon" aria-pressed="false" aria-label="Alternar tema escuro">Tema</button>
+      </div>
+    </div>
+
+    <!-- Barra de Progresso do Percurso PACK -->
+    <div class="container progress-wrap" aria-label="Progresso no roteiro">
+      <div class="progress-meta">
+        <span id="progress-label">Progresso do roteiro: 0%</span>
+        <span id="xapi-status" class="xapi-pill" aria-live="polite">xAPI: aguardando início</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
+        <div class="progress-fill" id="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Navegação das 4 Etapas PACK -->
+    <nav class="pack-nav container" aria-label="Etapas do roteiro PACK">
+      <button type="button" class="nav-tab active" data-step="partiu" aria-selected="true">1. #partiu</button>
+      <button type="button" class="nav-tab" data-step="problematizacao" aria-selected="false">2. Problematização</button>
+      <button type="button" class="nav-tab" data-step="borala" aria-selected="false">3. Bora lá!</button>
+      <button type="button" class="nav-tab" data-step="entendeu" aria-selected="false">4. E aí, entendeu?</button>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal" class="container" tabindex="-1">
+
+    <!-- Identificação do Estudante (Persistência Local + Actor xAPI + Cabeçalho do PDF) -->
+    <section class="card student-bar" aria-labelledby="titulo-identificacao">
+      <h2 id="titulo-identificacao" class="sr-only">Identificação do Estudante</h2>
+      <form id="student-form" class="student-grid" autocomplete="on">
+        <div class="field">
+          <label for="student-name">Nome completo</label>
+          <input type="text" id="student-name" name="name" placeholder="Ex.: Maria Silva" required>
+        </div>
+        <div class="field">
+          <label for="student-email">E-mail institucional (@edu.mt.gov.br)</label>
+          <input type="email" id="student-email" name="email" placeholder="estudante@edu.mt.gov.br">
+        </div>
+        <div class="field">
+          <label for="student-dre">DRE / Escola Estadual</label>
+          <input type="text" id="student-dre" name="dre" placeholder="Ex.: DRE Rondonópolis — EE ...">
+        </div>
+        <div class="field field-action">
+          <button type="submit" class="btn-primary">Salvar Identificação</button>
+        </div>
+      </form>
+      <p id="student-saved-msg" class="helper-text" aria-live="polite"></p>
+    </section>
+
+    <!-- ETAPA 1: #partiu -->
+    <section id="step-partiu" class="pack-section active" data-step-panel="partiu" aria-labelledby="h-partiu">
+      <article class="card">
+        <span class="step-tag">Etapa 1 • Contextualização Inicial</span>
+        <h2 id="h-partiu">#partiu: Por que o ferro enferruja, a prata escurece e o celular carrega?</h2>
+        <p>
+          Pense em três cenas do seu dia a dia: um portão de ferro exposto às chuvas de verão em Mato Grosso criando
+          cascas alaranjadas de ferrugem; uma corrente de prata perdendo o brilho e ficando preta; e a bateria do seu
+          smartphone saindo de 15% para 100% na tomada.
+        </p>
+        <p>
+          Por trás desses fenômenos aparentemente opostos está a <strong>Eletroquímica</strong> — o ramo da Química que
+          estuda a conversão entre <strong>energia química</strong> e <strong>energia elétrica</strong> por meio da
+          transferência de elétrons (reações de oxirredução).
+        </p>
+
+        <div class="callout-grid">
+          <div class="callout">
+            <h3>Matriz ENEM em foco</h3>
+            <ul>
+              <li><strong>C5 / H17 e H18:</strong> Relacionar representações simbólicas e propriedades químicas a processos tecnológicos.</li>
+              <li><strong>C7 / H24 e H25:</strong> Utilizar códigos da Química e avaliar implicações ambientais/industriais.</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <h3>O que você vai dominar</h3>
+            <ul>
+              <li>Identificar agente oxidante, redutor, cátodo e ânodo.</li>
+              <li>Calcular a ddp ($\Delta E^\circ$) sem cair na pegadinha dos coeficientes.</li>
+              <li>Diferenciar efeito de barreira, metal de sacrifício e eletrólise.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn-primary next-step" data-next="problematizacao">Avançar para Problematização →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ETAPA 2: Problematização -->
+    <section id="step-problematizacao" class="pack-section" data-step-panel="problematizacao" aria-labelledby="h-prob" hidden>
+      <article class="card">
+        <span class="step-tag">Etapa 2 • Levantamento de Hipóteses</span>
+        <h2 id="h-prob">Problematização: Qual é a sua hipótese científica?</h2>
+        <p>Antes de conferir a teoria, registre suas hipóteses abaixo. Elas serão salvas no seu relatório em PDF para comparação ao final do estudo.</p>
+
+        <div class="hypothesis-list">
+          <div class="field">
+            <label for="hyp-1">1. Por que pintar um portão de ferro atrasa a ferrugem, enquanto cascos de navios usam placas de zinco ou magnésio?</label>
+            <textarea id="hyp-1" rows="3" placeholder="Escreva sua hipótese inicial..."></textarea>
+          </div>
+          <div class="field">
+            <label for="hyp-2">2. Ao mergulhar prata escurecida sobre papel alumínio em água morna com sal, ela volta a brilhar. O que ocorreu com os elétrons?</label>
+            <textarea id="hyp-2" rows="3" placeholder="Escreva sua hipótese inicial..."></textarea>
+          </div>
+          <div class="field">
+            <label for="hyp-3">3. O que muda quimicamente entre usar a bateria do celular (descarga) e recarregá-la na tomada (carga)?</label>
+            <textarea id="hyp-3" rows="3" placeholder="Escreva sua hipótese inicial..."></textarea>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button type="button" class="btn-secondary prev-step" data-prev="partiu">← Voltar</button>
+          <button type="button" id="btn-save-hypotheses" class="btn-primary next-step" data-next="borala">Salvar Hipóteses e ir para Bora lá! →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ETAPA 3: Bora lá! -->
+    <section id="step-borala" class="pack-section" data-step-panel="borala" aria-labelledby="h-borala" hidden>
+      <article class="card">
+        <span class="step-tag">Etapa 3 • Construção do Conceito Científico</span>
+        <h2 id="h-borala">Bora lá! Entendendo a Eletroquímica na prática</h2>
+
+        <div class="concept-grid">
+          <div class="concept-box">
+            <h3>1. Oxirredução (Redox)</h3>
+            <p><strong>Oxidação:</strong> perda de elétrons (NOX aumenta) → ocorre no <strong>Ânodo</strong>.</p>
+            <p><strong>Redução:</strong> ganho de elétrons (NOX diminui) → ocorre no <strong>Cátodo</strong>.</p>
+            <p class="tip"><strong>Regra prática:</strong> <em>CRAO</em> — Cátodo Reduz, Ânodo Oxida (vale para pilhas e eletrólise!).</p>
+          </div>
+
+          <div class="concept-box">
+            <h3>2. Pilhas vs. Eletrólise</h3>
+            <p><strong>Pilha (Espontânea, ΔE° &gt; 0):</strong> Energia química → elétrica. Ânodo (−) e Cátodo (+).</p>
+            <p><strong>Eletrólise (Não espontânea, ΔE° &lt; 0):</strong> Energia elétrica → química. Ânodo (+) e Cátodo (−).</p>
+            <p class="tip"><strong>Pegadinha ENEM:</strong> O potencial-padrão (V) é intensivo: <strong>nunca</strong> multiplique E° pelos coeficientes da equação!</p>
+          </div>
+
+          <div class="concept-box">
+            <h3>3. Proteção contra Corrosão</h3>
+            <p><strong>Efeito de Barreira:</strong> Tintas ou filmes nanocerâmicos (ZrO₂, Al₂O₃) bloqueiam O₂ e H₂O.</p>
+            <p><strong>Metal de Sacrifício:</strong> Metal com <em>menor</em> E°red (ex.: Zn, Mg) oxida no lugar do ferro.</p>
+          </div>
+        </div>
+
+        <!-- Simulador Interativo de Pilha e Corrosão (Dispara xAPI interacted) -->
+        <section class="simulator-box" aria-labelledby="h-sim" data-h5p-component="interactive-cell-simulator">
+          <h3 id="h-sim">Laboratório Virtual: Simulador de Célula Galvânica e ddp (ΔE°)</h3>
+          <p>Escolha dois pares redox da tabela abaixo para montar uma pilha espontânea e descobrir quem oxida, quem reduz e qual a voltagem gerada:</p>
+
+          <div class="sim-controls">
+            <div class="field">
+              <label for="electrode-a">Semicélula A</label>
+              <select id="electrode-a"></select>
+            </div>
+            <div class="field">
+              <label for="electrode-b">Semicélula B</label>
+              <select id="electrode-b"></select>
+            </div>
+            <div class="field field-action">
+              <button type="button" id="btn-simulate" class="btn-primary">Calcular Pilha</button>
+            </div>
+          </div>
+
+          <div id="sim-output" class="sim-output" aria-live="polite">
+            Selecione dois eletrodos diferentes e clique em <strong>Calcular Pilha</strong>.
+          </div>
+        </section>
+
+        <div class="step-footer">
+          <button type="button" class="btn-secondary prev-step" data-prev="problematizacao">← Voltar</button>
+          <button type="button" class="btn-primary next-step" data-next="entendeu">Ir para E aí, entendeu? →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ETAPA 4: E aí, entendeu? (Container H5P + xAPI + PDF Dinâmico) -->
+    <section id="step-entendeu" class="pack-section" data-step-panel="entendeu" aria-labelledby="h-entendeu" hidden>
+      <article class="card">
+        <span class="step-tag">Etapa 4 • Verificação da Aprendizagem (H5P + xAPI)</span>
+        <h2 id="h-entendeu">E aí, entendeu? Desafio ENEM com Análise de Distratores</h2>
+        <p>Resolva as 3 questões oficiais (progressão TRI: Fácil → Médio → Difícil). Após confirmar cada resposta, explore o gabarito comentado e o erro conceitual de cada distrator.</p>
+
+        <!-- Container H5P compatível (renderizado pelo módulo app.js ou player H5P embutido no LMS) -->
+        <div id="h5p-quiz-container"
+             class="h5p-wrapper"
+             data-h5p-content-src="h5p/question-set-semana3.json"
+             data-xapi-component="quiz-enem-semana3">
+        </div>
+
+        <!-- Painel de Desempenho + Exportação PDF Dinâmico + Telemetria xAPI -->
+        <section class="results-panel" aria-labelledby="h-results">
+          <h3 id="h-results">Relatório Formativo e Exportação</h3>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="kpi-label">Questões Respondidas</span>
+              <strong id="kpi-answered">0 / 3</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Acertos</span>
+              <strong id="kpi-score">0 / 3 (0%)</strong>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Eventos xAPI Registrados</span>
+              <strong id="kpi-xapi-count">0</strong>
+            </div>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" id="btn-export-pdf" class="btn-primary">Gerar PDF Dinâmico do Estudante</button>
+            <button type="button" id="btn-export-xapi" class="btn-secondary">Baixar Log xAPI (.json)</button>
+            <button type="button" id="btn-reset-progress" class="btn-danger">Reiniciar Tentativa</button>
+          </div>
+          <p id="pdf-feedback" class="helper-text" aria-live="polite"></p>
+        </section>
+
+        <div class="step-footer">
+          <button type="button" class="btn-secondary prev-step" data-prev="borala">← Revisar Bora lá!</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>Projeto Pré-Enem Digit@l MT — SEDUC-MT • Atividades Pós-ENEM 2026 (Preparação ENEM 2027)</p>
+      <p>Arquitetura modular REA (HTML5 + CSS3 + ES6 Modules + H5P + xAPI + PDF Dinâmico) • Licenças CC BY-SA 4.0 / MIT</p>
+    </div>
+  </footer>
+
+</body>
+</html>
