@@ -1,29 +1,73 @@
 /**
- * Orquestrador Modular — PACK Química Semana 3 (Eletroquímica)
- * Integra: Navegação PACK, Simulador de Pilha, Quiz ENEM/H5P, xAPI e PDF Dinâmico.
+ * Orquestrador do PACK — Eletroquímica.
+ * A exportação usa a impressão nativa do navegador.
  */
 
-/**
- *import { XapiH5pTracker } from "./xapi-h5p.js";
-import { generateStudentPdfReport } from "./pdf-export.js";
+window.PACK_XAPI_LOG = window.PACK_XAPI_LOG || [];
 
-const STORAGE_KEY_STATE = "preenem_mt_qui_s3_state";
+function emitXAPI(verb, objectId, extra) {
+  const statement = {
+    timestamp: new Date().toISOString(),
+    verb,
+    object: objectId,
+    details: extra || {}
+  };
 
-// Log xAPI Standalone (conformidade LGPD - somente em memória)
-    window.PACK_XAPI_LOG = window.PACK_XAPI_LOG || [];
+  window.PACK_XAPI_LOG.push(statement);
 
-    function emitXAPI(verb, objectId, extra) {
-      const statement = {
-        timestamp: new Date().toISOString(),
-        verb,
-        object: objectId,
-        details: extra || {}
-      };
-      window.PACK_XAPI_LOG.push(statement);
-      if (window.H5P && window.H5P.externalDispatcher) {
-        try {
-          window.H5P.externalDispatcher.trigger('xAPI', statement);
-        } catch (e) { /* modo standalone */ 
+  if (window.H5P && window.H5P.externalDispatcher) {
+    try {
+      window.H5P.externalDispatcher.trigger("xAPI", statement);
+    } catch (error) {
+      // O PACK também funciona em modo standalone, sem H5P.
+    }
+  }
+}
+
+let pdfExportInProgress = false;
+
+async function exportToPDF() {
+  // Evita abrir diálogos duplicados por cliques repetidos.
+  if (pdfExportInProgress) return;
+  pdfExportInProgress = true;
+
+  const buttons = document.querySelectorAll(
+    '.pdf-toolbar button[onclick="exportToPDF()"], ' +
+    '.stage-nav-footer button[onclick="exportToPDF()"]'
+  );
+  const previousTitle = document.title;
+
+  buttons.forEach((button) => {
+    button.disabled = true;
+  });
+
+  try {
+    // O título é a sugestão de nome usada por alguns diálogos de impressão.
+    document.title = "pack-eletroquimica-mt";
+
+    // Aguarda recursos visuais antes do navegador paginar o documento.
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    await Promise.all(
+      Array.from(document.images, (image) =>
+        typeof image.decode === "function"
+          ? image.decode().catch(() => undefined)
+          : Promise.resolve()
+      )
+    );
+
+    emitXAPI("completed", "pack-eletroquimica-mt/export-pdf");
+    window.print();
+  } finally {
+    document.title = previousTitle;
+    buttons.forEach((button) => {
+      button.disabled = false;
+    });
+    pdfExportInProgress = false;
+  }
+}
 
     // Troca de abas do PACK
     function switchTab(tabId, progress, btnEl) {
