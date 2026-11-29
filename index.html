@@ -1,268 +1,637 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PACK Química — Semana 3: A Química da Faísca | Pré-Enem Digit@l MT</title>
-  <meta name="description" content="Roteiro de Aprendizagem Interativo (Padrão PACK/Plurall) sobre Eletroquímica, Oxirredução, Pilhas, Corrosão e Eletrólise — SEDUC-MT.">
-
-  <!-- CSS3 Modular Externo -->
-  <link rel="stylesheet" href="css/styles.css">
-
-  <!-- Biblioteca jsPDF via CDN confiável para PDF Dinâmico -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
-
-  <!-- Módulos JavaScript Separados (ES6 Modules) -->
-  <script type="module" src="js/app.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Roteiro de Aprendizagem Interativo PACK - Química (Pré-Enem Digit@l MT / SEDUC-MT): Eletroquímica." />
+  <title>PACK Interativo — Eletroquímica | Pré-Enem Digit@l MT (SEDUC-MT)</title>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body data-xapi-activity-id="https://pre-enem-digital-mt.edu.mt.gov.br/quimica/semana-03-eletroquimica"
-      data-xapi-activity-name="PACK Química Semana 3 - Eletroquímica">
+<body>
 
-  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
-
-  <!-- Cabeçalho Institucional -->
-  <header class="site-header" role="banner">
-    <div class="container header-grid">
-      <div class="brand">
-        <span class="badge">SEDUC-MT • Pré-Enem Digit@l MT</span>
-        <h1>A Química da Faísca: Eletroquímica no Cotidiano</h1>
-        <p class="subtitle">Semana 3 (30/11 a 04/12/2026) • Padrão PACK (Visão do Estudante) • Preparação ENEM 2027</p>
-      </div>
-
-      <div class="a11y-controls" role="group" aria-label="Controles de acessibilidade">
-        <button type="button" id="btn-font-dec" class="btn-icon" aria-label="Diminuir fonte">A-</button>
-        <button type="button" id="btn-font-inc" class="btn-icon" aria-label="Aumentar fonte">A+</button>
-        <button type="button" id="btn-theme" class="btn-icon" aria-pressed="false" aria-label="Alternar tema escuro">Tema</button>
-      </div>
+  <!-- Barra de Controle para Visualização e Exportação em PDF -->
+  <div class="pdf-toolbar" role="region" aria-label="Controles de Exportação PDF">
+    <div class="pdf-toolbar-info">
+      <strong>PACK Eletroquímica MT</strong>
+      <span>|</span>
+      <span>Acesso online: <a href="https://biotech.pro.br/pack-eletroquimica-mt/" target="_blank" rel="noopener">https://biotech.pro.br/pack-eletroquimica-mt/</a></span>
     </div>
-
-    <!-- Barra de Progresso do Percurso PACK -->
-    <div class="container progress-wrap" aria-label="Progresso no roteiro">
-      <div class="progress-meta">
-        <span id="progress-label">Progresso do roteiro: 0%</span>
-        <span id="xapi-status" class="xapi-pill" aria-live="polite">xAPI: aguardando início</span>
-      </div>
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-track">
-        <div class="progress-fill" id="progress-bar-fill"></div>
-      </div>
+    <div class="pdf-toolbar-actions">
+      <button type="button" class="btn btn-outline" id="btn-toggle-all" onclick="toggleShowAll()">
+        Ver Todas as Telas
+      </button>
+      <button type="button" class="btn btn-teal" onclick="exportToPDF()">
+        Baixar / Salvar como PDF (pack-eletroquimica-mt.pdf)
+      </button>
     </div>
+  </div>
 
-    <!-- Navegação das 4 Etapas PACK -->
-    <nav class="pack-nav container" aria-label="Etapas do roteiro PACK">
-      <button type="button" class="nav-tab active" data-step="partiu" aria-selected="true">1. #partiu</button>
-      <button type="button" class="nav-tab" data-step="problematizacao" aria-selected="false">2. Problematização</button>
-      <button type="button" class="nav-tab" data-step="borala" aria-selected="false">3. Bora lá!</button>
-      <button type="button" class="nav-tab" data-step="entendeu" aria-selected="false">4. E aí, entendeu?</button>
+  <div class="container">
+
+    <!-- CABEÇALHO INSTITUCIONAL DO PACK -->
+    <header class="pack-header">
+      <div class="inst-bar">
+        <div class="inst-pills">
+          <span class="pill">Pré-Enem Digit@l MT</span>
+          <span class="pill">SEDUC-MT</span>
+          <span class="pill">Química</span>
+          <span class="pill">Pós-ENEM 2026 &rarr; ENEM 2027</span>
+        </div>
+        <span class="pill">Padrão PACK (Plurall)</span>
+      </div>
+
+      <h1>Bateria no 1% e ferrugem no portão: o que a Eletroquímica tem a ver com isso?</h1>
+      <p class="subtitle">
+        Descubra como a transferência de elétrons explica das pilhas e baterias de celular à proteção de estruturas metálicas contra a corrosão e à produção de alumínio por eletrólise.
+      </p>
+
+      <div class="direct-link-banner">
+        <span><strong>Acesso direto ao PACK interativo:</strong></span>
+        <a href="https://biotech.pro.br/pack-eletroquimica-mt/" target="_blank" rel="noopener">
+          https://biotech.pro.br/pack-eletroquimica-mt/
+        </a>
+        <span>|</span>
+        <span><strong>GitHub:</strong></span>
+        <a href="https://github.com/Bio-Tech-Edu/pack-eletroquimica-mt" target="_blank" rel="noopener">
+          Bio-Tech-Edu/pack-eletroquimica-mt
+        </a>
+      </div>
+
+      <div class="meta-row">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Progresso do Roteiro</span>
+            <span id="progress-text">25%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="badges-row">
+          <span class="badge-enem">C5 / H18</span>
+          <span class="badge-enem">C7 / H24</span>
+          <span class="badge-enem">C7 / H25 &bull; H26</span>
+          <span class="badge-xapi">Telemetria xAPI: Modo Standalone Ativo</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVEGAÇÃO POR ABAS (VISÃO DO ESTUDANTE) -->
+    <nav class="tabs-nav" role="tablist" aria-label="Etapas do Roteiro PACK">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-partiu" onclick="switchTab('partiu', 25, this)">
+        1. #partiu
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-borala" onclick="switchTab('borala', 55, this)">
+        2. Bora lá!
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-entendeu" onclick="switchTab('entendeu', 85, this)">
+        3. E aí, entendeu?
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-encarte" onclick="switchTab('encarte', 100, this)">
+        4. Encarte Pedagógico
+      </button>
     </nav>
-  </header>
 
-  <main id="conteudo-principal" class="container" tabindex="-1">
+    <main>
+      <!-- ================================================================== -->
+      <!-- ETAPA 1: #PARTIU (ENGAJAMENTO E COTIDIANO)                         -->
+      <!-- ================================================================== -->
+      <section id="panel-partiu" class="stage-panel active" role="tabpanel">
+        <span class="stage-kicker">Etapa 1 &bull; #partiu &bull; Engajamento e Cotidiano</span>
+        <h2 class="stage-title">Da bateria do celular à ferrugem no campo: elétrons em movimento!</h2>
 
-    <!-- Identificação do Estudante (Persistência Local + Actor xAPI + Cabeçalho do PDF) -->
-    <section class="card student-bar" aria-labelledby="titulo-identificacao">
-      <h2 id="titulo-identificacao" class="sr-only">Identificação do Estudante</h2>
-      <form id="student-form" class="student-grid" autocomplete="on">
-        <div class="field">
-          <label for="student-name">Nome completo</label>
-          <input type="text" id="student-name" name="name" placeholder="Ex.: Maria Silva" required>
-        </div>
-        <div class="field">
-          <label for="student-email">E-mail institucional (@edu.mt.gov.br)</label>
-          <input type="email" id="student-email" name="email" placeholder="estudante@edu.mt.gov.br">
-        </div>
-        <div class="field">
-          <label for="student-dre">DRE / Escola Estadual</label>
-          <input type="text" id="student-dre" name="dre" placeholder="Ex.: DRE Rondonópolis — EE ...">
-        </div>
-        <div class="field field-action">
-          <button type="submit" class="btn-primary">Salvar Identificação</button>
-        </div>
-      </form>
-      <p id="student-saved-msg" class="helper-text" aria-live="polite"></p>
-    </section>
-
-    <!-- ETAPA 1: #partiu -->
-    <section id="step-partiu" class="pack-section active" data-step-panel="partiu" aria-labelledby="h-partiu">
-      <article class="card">
-        <span class="step-tag">Etapa 1 • Contextualização Inicial</span>
-        <h2 id="h-partiu">#partiu: Por que o ferro enferruja, a prata escurece e o celular carrega?</h2>
-        <p>
-          Pense em três cenas do seu dia a dia: um portão de ferro exposto às chuvas de verão em Mato Grosso criando
-          cascas alaranjadas de ferrugem; uma corrente de prata perdendo o brilho e ficando preta; e a bateria do seu
-          smartphone saindo de 15% para 100% na tomada.
+        <p class="lead">
+          Quem nunca entrou em pânico ao ver a bateria do celular em <strong>1%</strong> bem na hora de enviar uma atividade ou assistir a uma revisão do <strong>Pré-Enem Digit@l MT</strong>? Você corre até a tomada, conecta o carregador e, em poucos minutos, o aparelho volta à vida.
         </p>
-        <p>
-          Por trás desses fenômenos aparentemente opostos está a <strong>Eletroquímica</strong> — o ramo da Química que
-          estuda a conversão entre <strong>energia química</strong> e <strong>energia elétrica</strong> por meio da
-          transferência de elétrons (reações de oxirredução).
+        <p class="lead">
+          Agora mude de cenário: após uma temporada de chuvas intensas em Mato Grosso, um portão de ferro sem pintura ou uma tubulação metálica de irrigação começa a ganhar manchas alaranjadas de <strong>ferrugem</strong>. Parece que esses fenômenos não têm relação alguma, certo? Errado! Ambos — assim como o brilho cromado das torneiras e a reciclagem das latinhas de alumínio — são governados pela <strong>Eletroquímica</strong>: o trânsito de elétrons entre espécies químicas!
         </p>
 
-        <div class="callout-grid">
+        <!-- Diagrama SVG Comparativo: Pilha vs Eletrólise -->
+        <div class="diagram-box">
+          <svg viewBox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema comparativo entre Pilha (descarga espontânea) e Eletrólise (recarga forçada)">
+            <!-- Lado Esquerdo: Pilha -->
+            <rect x="16" y="16" width="346" height="182" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="189" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#0369a1">PILHA (Descarga da Bateria)</text>
+            <rect x="44" y="64" width="110" height="58" rx="10" fill="#0f172a" />
+            <text x="99" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Energia</text>
+            <text x="99" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#38bdf8">QUÍMICA</text>
+            <path d="M162 93 L212 93" stroke="#0284c7" stroke-width="4" />
+            <polygon points="212,85 228,93 212,101" fill="#0284c7" />
+            <rect x="234" y="64" width="104" height="58" rx="10" fill="#0d9488" />
+            <text x="286" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Energia</text>
+            <text x="286" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#ccfbf1">ELÉTRICA</text>
+            <text x="189" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Processo Espontâneo (&Delta;E&deg; &gt; 0)</text>
+            <text x="189" y="172" text-anchor="middle" font-size="12" fill="#334155">Ânodo (&minus;) oxida &rarr; Cátodo (+) reduz</text>
+
+            <!-- Lado Direito: Eletrólise -->
+            <rect x="398" y="16" width="346" height="182" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="571" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">ELETRÓLISE (Recarga na Tomada)</text>
+            <rect x="424" y="64" width="106" height="58" rx="10" fill="#d97706" />
+            <text x="477" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Energia</text>
+            <text x="477" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#fef3c7">ELÉTRICA</text>
+            <path d="M538 93 L588 93" stroke="#d97706" stroke-width="4" />
+            <polygon points="588,85 604,93 588,101" fill="#d97706" />
+            <rect x="610" y="64" width="108" height="58" rx="10" fill="#0f172a" />
+            <text x="664" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Energia</text>
+            <text x="664" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="#fbbf24">QUÍMICA</text>
+            <text x="571" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Processo Não Espontâneo (&Delta;E&deg; &lt; 0)</text>
+            <text x="571" y="172" text-anchor="middle" font-size="12" fill="#334155">Ânodo (+) oxida &rarr; Cátodo (&minus;) reduz</text>
+          </svg>
+          <p class="diagram-caption">Esquema comparativo entre os dois pilares da Eletroquímica: geração espontânea (pilha) e indução elétrica (eletrólise).</p>
+        </div>
+
+        <h3 style="margin: 18px 0 8px; color: var(--navy);">Teste seus palpites antes da teoria!</h3>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">
+          Clique em cada pergunta provocativa para revelar a pista investigativa (equivalente ao H5P Accordion; todas as pistas ficam visíveis automaticamente no PDF).
+        </p>
+
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>1. Se a bateria do celular gera energia sozinha durante o uso, o que muda quimicamente quando você a conecta na tomada para recarregar?</span>
+            <span class="accordion-icon">&minus;</span>
+          </button>
+          <div class="accordion-content">
+            <strong>Pista investigativa:</strong> Durante o uso (descarga), ocorre uma reação de oxirredução espontânea — a bateria opera como <strong>pilha</strong>. Ao ligar na tomada, a corrente externa força os elétrons no sentido contrário, revertendo a reação química — agora ela opera como <strong>célula eletrolítica (eletrólise)</strong>!
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>2. Por que estruturas de aço expostas à chuva enferrujam, mas barcos, dutos e pivôs de irrigação podem ser protegidos fixando-se blocos de magnésio ou zinco?</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <strong>Pista investigativa:</strong> Cada metal tem uma tendência própria de perder elétrons (oxidar). O magnésio e o zinco oxidam com mais facilidade que o ferro; conectados eletricamente ao aço, eles atuam como <strong>metais de sacrifício</strong>, corroendo-se no lugar do ferro!
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>3. Se o alumínio é o metal mais abundante na crosta terrestre, por que o Brasil recicla quase 100% das latinhas de alumínio?</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <strong>Pista investigativa:</strong> Na natureza, o alumínio está fortemente oxidado na bauxita (Al<sub>2</sub>O<sub>3</sub>). Reduzi-lo a alumínio metálico exige <strong>eletrólise ígnea</strong> a cerca de 960 &deg;C com consumo gigantesco de energia elétrica. Reciclar a latinha economiza cerca de 95% dessa energia!
+          </div>
+        </div>
+
+        <div class="stage-nav-footer">
+          <span style="font-size: 0.85rem; color: var(--muted);">Etapa 1 de 4 concluída</span>
+          <button type="button" class="btn btn-primary" onclick="switchTab('borala', 55, document.querySelectorAll('.tab-btn')[1])">
+            Avançar para: Bora lá! &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- ETAPA 2: BORA LÁ! (CONSTRUÇÃO CONCEITUAL — MICROLEARNING 1/6 A 6/6)-->
+      <!-- ================================================================== -->
+      <section id="panel-borala" class="stage-panel" role="tabpanel">
+        <span class="stage-kicker">Etapa 2 &bull; Bora lá! &bull; Construção Conceitual (Microlearning)</span>
+        <h2 class="stage-title">Desvendando a Eletroquímica em 6 passos</h2>
+
+        <!-- Card 1/6 -->
+        <article class="micro-card">
+          <div class="micro-header">
+            <span class="micro-badge">1 / 6</span>
+            <h3>O "passa-elétron" da Química: Oxirredução e NOX</h3>
+          </div>
+          <p>
+            Toda reação eletroquímica é uma reação de <strong>oxirredução</strong>, na qual há transferência simultânea de elétrons entre espécies químicas, alterando seus <strong>números de oxidação (NOX)</strong>:
+          </p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>Oxidação &rarr; ocorre no ÂNODO</h4>
+              <p>A espécie <strong>perde elétrons</strong> e seu NOX <strong>aumenta</strong>. Ela atua como <em>agente redutor</em>.<br><strong>Macete ENEM:</strong> vogal com vogal &rarr; <strong>Â</strong>nodo = <strong>O</strong>xidação.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Redução &rarr; ocorre no CÁTODO</h4>
+              <p>A espécie <strong>ganha elétrons</strong> e seu NOX <strong>diminui</strong>. Ela atua como <em>agente oxidante</em>.<br><strong>Macete ENEM:</strong> consoante com consoante &rarr; <strong>C</strong>átodo = <strong>R</strong>edução.</p>
+            </div>
+          </div>
           <div class="callout">
-            <h3>Matriz ENEM em foco</h3>
-            <ul>
-              <li><strong>C5 / H17 e H18:</strong> Relacionar representações simbólicas e propriedades químicas a processos tecnológicos.</li>
-              <li><strong>C7 / H24 e H25:</strong> Utilizar códigos da Química e avaliar implicações ambientais/industriais.</li>
-            </ul>
+            <strong>Simulador Interativo (PhET Colorado — Kit de Construção de Circuitos DC):</strong> Visualize na prática o sentido real do fluxo de elétrons em uma bateria conectada a um circuito:<br>
+            <a href="https://phet.colorado.edu/pt_BR/simulations/circuit-construction-kit-dc" target="_blank" rel="noopener">https://phet.colorado.edu/pt_BR/simulations/circuit-construction-kit-dc</a>
+          </div>
+        </article>
+
+        <!-- Card 2/6 — Pilha de Daniell com Hotspots -->
+        <article class="micro-card">
+          <div class="micro-header">
+            <span class="micro-badge">2 / 6</span>
+            <h3>Explore a Pilha de Daniell: como nasce a corrente elétrica?</h3>
+          </div>
+          <p>
+            Na clássica Pilha de Daniell (Zn / Cu), duas semicélulas separadas permitem canalizar os elétrons por um fio externo para realizar trabalho elétrico. Explore cada região numerada no esquema abaixo:
+          </p>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama numerado da Pilha de Daniell com ânodo de Zn, fio condutor, ponte salina e cátodo de Cu">
+              <!-- Béquer Esquerdo (Zn) -->
+              <rect x="70" y="110" width="210" height="145" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2.5" />
+              <rect x="72" y="155" width="206" height="98" rx="6" fill="#e2e8f0" />
+              <text x="175" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Solução de ZnSO₄ (aq)</text>
+
+              <!-- Béquer Direito (Cu) -->
+              <rect x="480" y="110" width="210" height="145" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5" />
+              <rect x="482" y="155" width="206" height="98" rx="6" fill="#bae6fd" />
+              <text x="585" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Solução de CuSO₄ (aq)</text>
+
+              <!-- Eletrodo de Zinco (Ânodo -) -->
+              <rect x="112" y="88" width="38" height="122" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+              <text x="131" y="148" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">Zn</text>
+              <text x="131" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">(&minus;)</text>
+
+              <!-- Eletrodo de Cobre (Cátodo +) -->
+              <rect x="610" y="88" width="38" height="122" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2" />
+              <text x="629" y="148" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Cu</text>
+              <text x="629" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#fef3c7">(+)</text>
+
+              <!-- Ponte Salina -->
+              <path d="M230 185 L230 102 Q230 82 250 82 L510 82 Q530 82 530 102 L530 185" fill="none" stroke="#0d9488" stroke-width="24" stroke-linecap="round" opacity="0.28" />
+              <path d="M230 185 L230 102 Q230 82 250 82 L510 82 Q530 82 530 102 L530 185" fill="none" stroke="#0d9488" stroke-width="3" stroke-dasharray="6,4" />
+              <text x="380" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">Ponte Salina (KNO₃)</text>
+              <text x="380" y="132" text-anchor="middle" font-size="11" fill="#0f766e">&larr; Ânions (NO₃⁻) | Cátions (K⁺) &rarr;</text>
+
+              <!-- Fio Condutor Externo e Voltímetro -->
+              <polyline points="131,88 131,34 342,34" fill="none" stroke="#0f172a" stroke-width="3.5" />
+              <polyline points="418,34 629,34 629,88" fill="none" stroke="#0f172a" stroke-width="3.5" />
+              <circle cx="380" cy="34" r="24" fill="#fff" stroke="#0284c7" stroke-width="3" />
+              <text x="380" y="39" text-anchor="middle" font-size="13" font-weight="800" fill="#0284c7">1,10 V</text>
+
+              <!-- Setas de Fluxo de Elétrons -->
+              <text x="235" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#e11d48">Fluxo de elétrons (e⁻) &rarr;</text>
+              <text x="525" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#e11d48">Fluxo de elétrons (e⁻) &rarr;</text>
+
+              <!-- Hotspots Numerados 1, 2, 3, 4 -->
+              <g>
+                <circle cx="96" cy="116" r="14" fill="#0f172a" />
+                <text x="96" y="121" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">1</text>
+              </g>
+              <g>
+                <circle cx="290" cy="48" r="14" fill="#0f172a" />
+                <text x="290" y="53" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">2</text>
+              </g>
+              <g>
+                <circle cx="380" cy="82" r="14" fill="#0f172a" />
+                <text x="380" y="87" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">3</text>
+              </g>
+              <g>
+                <circle cx="664" cy="116" r="14" fill="#0f172a" />
+                <text x="664" y="121" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">4</text>
+              </g>
+            </svg>
+
+            <!-- Botões interativos na tela -->
+            <div class="hotspot-controls">
+              <button type="button" class="hotspot-btn active" onclick="showHotspot(1, this)">1. Ânodo (Zn)</button>
+              <button type="button" class="hotspot-btn" onclick="showHotspot(2, this)">2. Fluxo de Elétrons</button>
+              <button type="button" class="hotspot-btn" onclick="showHotspot(3, this)">3. Ponte Salina</button>
+              <button type="button" class="hotspot-btn" onclick="showHotspot(4, this)">4. Cátodo (Cu)</button>
+            </div>
+            <div class="hotspot-detail" id="hotspot-detail" aria-live="polite">
+              <strong>1. Ânodo de Zinco (polo negativo &minus;):</strong> o zinco sofre oxidação (Zn<sub>(s)</sub> &rarr; Zn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup>). Com o tempo, a placa de zinco é corroída (perde massa) e a concentração de íons Zn<sup>2+</sup> na solução aumenta.
+            </div>
+
+            <!-- Legenda estruturada dos 4 hotspots (útil para revisão e impressão PDF) -->
+            <div class="hotspot-list-print">
+              <div class="hotspot-list-item">
+                <span class="hs-num">1</span><strong>Ânodo de Zinco (&minus;):</strong> oxidação (Zn<sub>(s)</sub> &rarr; Zn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup>); a barra perde massa e libera elétrons.
+              </div>
+              <div class="hotspot-list-item">
+                <span class="hs-num">2</span><strong>Fio Condutor Externo:</strong> conduz os elétrons espontaneamente do ânodo (Zn) para o cátodo (Cu), marcando &Delta;E&deg; = +1,10 V.
+              </div>
+              <div class="hotspot-list-item">
+                <span class="hs-num">3</span><strong>Ponte Salina (KNO<sub>3</sub>):</strong> fecha o circuito migrando íons (ânions ao ânodo, cátions ao cátodo) para manter a eletroneutralidade das soluções.
+              </div>
+              <div class="hotspot-list-item">
+                <span class="hs-num">4</span><strong>Cátodo de Cobre (+):</strong> redução (Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Cu<sub>(s)</sub>); a placa ganha massa e a solução azul perde intensidade.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3/6 -->
+        <article class="micro-card">
+          <div class="micro-header">
+            <span class="micro-badge">3 / 6</span>
+            <h3>Tabela de Potenciais Padrão de Redução (E&deg;) e cálculo da &Delta;E&deg;</h3>
+          </div>
+          <p>
+            Como prever quem oxida e quem reduz em qualquer pilha do ENEM? Basta consultar a <strong>Tabela de Potenciais Padrão de Redução (E&deg;)</strong> (medidos a 25 &deg;C e 1 mol/L): quem tem <strong>maior E&deg;</strong> reduz (Cátodo); quem tem <strong>menor E&deg;</strong> oxida (Ânodo).
+          </p>
+          <table class="chem-table">
+            <thead>
+              <tr>
+                <th>Semirreação de Redução</th>
+                <th>E&deg; (V)</th>
+                <th>Tendência Química</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mg<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Mg<sub>(s)</sub></td>
+                <td><strong>&minus;2,37 V</strong></td>
+                <td>Forte tendência a oxidar (ótimo metal de sacrifício)</td>
+              </tr>
+              <tr>
+                <td>Zn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Zn<sub>(s)</sub></td>
+                <td><strong>&minus;0,76 V</strong></td>
+                <td>Ânodo na Pilha de Daniell e na galvanização do ferro</td>
+              </tr>
+              <tr>
+                <td>Fe<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Fe<sub>(s)</sub></td>
+                <td><strong>&minus;0,44 V</strong></td>
+                <td>Sofre corrosão (ferrugem) em presença de O<sub>2</sub> e H<sub>2</sub>O</td>
+              </tr>
+              <tr>
+                <td>2H<sup>+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; H<sub>2(g)</sub></td>
+                <td><strong>0,00 V</strong></td>
+                <td>Referência internacional (Eletrodo Padrão de Hidrogênio)</td>
+              </tr>
+              <tr>
+                <td>Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Cu<sub>(s)</sub></td>
+                <td><strong>+0,34 V</strong></td>
+                <td>Cátodo na Pilha de Daniell</td>
+              </tr>
+              <tr>
+                <td>Ag<sup>+</sup><sub>(aq)</sub> + e<sup>&minus;</sup> &rarr; Ag<sub>(s)</sub></td>
+                <td><strong>+0,80 V</strong></td>
+                <td>Forte tendência a reduzir (metal nobre)</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout teal">
+            <strong>Cálculo da ddp (Força Eletromotriz):</strong> &Delta;E&deg; = E&deg;<sub>maior (cátodo)</sub> &minus; E&deg;<sub>menor (ânodo)</sub>.<br>
+            Na Pilha de Daniell: &Delta;E&deg; = (+0,34) &minus; (&minus;0,76) = <strong>+1,10 V</strong>.<br>
+            <strong>Pegadinha evitada no ENEM:</strong> Multiplicar uma semirreação para igualar elétrons <em>NUNCA</em> multiplica o valor de E&deg;, pois o potencial elétrico é uma propriedade intensiva!
+          </div>
+        </article>
+
+        <!-- Card 4/6 -->
+        <article class="micro-card">
+          <div class="micro-header">
+            <span class="micro-badge">4 / 6</span>
+            <h3>Corrosão do Ferro e Proteção Catódica (Metal de Sacrifício)</h3>
+          </div>
+          <p>
+            A ferrugem (Fe<sub>2</sub>O<sub>3</sub>&middot;xH<sub>2</sub>O) resulta da oxidação espontânea do ferro em contato com água e oxigênio. Em estruturas de alto valor — como navios, dutos subterrâneos e pivôs de irrigação no campo mato-grossense — aplica-se a <strong>proteção catódica</strong>: conecta-se ao ferro (E&deg; = &minus;0,44 V) um metal com <strong>menor potencial de redução</strong>, como <strong>magnésio (&minus;2,37 V)</strong> ou <strong>zinco (&minus;0,76 V)</strong>.
+          </p>
+          <div class="callout amber">
+            <strong>Atenção no ENEM (Folha-de-flandres riscada):</strong> Revestir aço com estanho (Sn, E&deg; = &minus;0,14 V) ou cobre (+0,34 V) só funciona como barreira física! Se a lata riscar, o ferro tem menor E&deg; que o estanho e passa a oxidar <strong>ainda mais rápido</strong>. Já o aço galvanizado (com zinco) protege o ferro mesmo quando arranhado!
+          </div>
+        </article>
+
+        <!-- Card 5/6 -->
+        <article class="micro-card">
+          <div class="micro-header">
+            <span class="micro-badge">5 / 6</span>
+            <h3>Eletrólise: forçando reações químicas com eletricidade</h3>
+          </div>
+          <p>
+            Quando precisamos produzir substâncias que não se formam espontaneamente — como recarregar baterias, cromar peças (galvanoplastia) ou extrair alumínio metálico (Al) da alumina (Al<sub>2</sub>O<sub>3</sub>) — usamos uma fonte externa de corrente contínua para realizar a <strong>eletrólise</strong>.
+          </p>
+          <div class="grid-3">
+            <div class="mini-card">
+              <h4>Polaridade Invertida</h4>
+              <p>Na eletrólise, o <strong>Ânodo é (+)</strong> (oxidação) e o <strong>Cátodo é (&minus;)</strong> (redução). O que nunca muda: <em>ânodo oxida, cátodo reduz</em>!</p>
+            </div>
+            <div class="mini-card">
+              <h4>Ígnea vs. Aquosa</h4>
+              <p><strong>Ígnea:</strong> sal fundido sem água (ex.: Al<sub>2</sub>O<sub>3</sub> em criolita &rarr; Al).<br><strong>Aquosa:</strong> há competição com íons H<sup>+</sup> e OH<sup>&minus;</sup> da água (ex.: salmoura &rarr; Cl<sub>2</sub>, H<sub>2</sub> e NaOH).</p>
+            </div>
+            <div class="mini-card">
+              <h4>1ª Lei de Faraday</h4>
+              <p>Carga elétrica: <strong>Q = i &middot; t</strong> (em Coulomb).<br>1 mol de elétrons = <strong>1 F &approx; 96 500 C</strong>. Permite calcular a massa de metal depositado!</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6/6 -->
+        <article class="micro-card">
+          <div class="micro-header">
+            <span class="micro-badge">6 / 6</span>
+            <h3>Conexões Interdisciplinares: Transição Energética e Sustentabilidade</h3>
+          </div>
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>Tecnologia &amp; Energia: Baterias de Íons-Lítio</h4>
+              <p>O lítio apresenta baixíssima massa molar (6,94 g/mol) e potencial padrão extremamente negativo (E&deg; = &minus;3,04 V), garantindo alta densidade energética em smartphones, veículos elétricos e bancos de energia solar no calor de Mato Grosso.</p>
+            </div>
+            <div class="mini-card">
+              <h4>Meio Ambiente: Reciclagem e Logística Reversa</h4>
+              <p>Reciclar alumínio poupa ~95% da energia exigida pela eletrólise ígnea (processo Hall-Héroult). Já pilhas e baterias usadas contêm metais tóxicos (Pb, Cd, Hg, Co) e devem seguir para pontos de coleta, protegendo solos e águas do Cerrado e do Pantanal.</p>
+            </div>
           </div>
           <div class="callout">
-            <h3>O que você vai dominar</h3>
-            <ul>
-              <li>Identificar agente oxidante, redutor, cátodo e ânodo.</li>
-              <li>Calcular a ddp ($\Delta E^\circ$) sem cair na pegadinha dos coeficientes.</li>
-              <li>Diferenciar efeito de barreira, metal de sacrifício e eletrólise.</li>
-            </ul>
+            <strong>Resumo Relâmpago para o ENEM:</strong> Maior E&deg; reduz no cátodo &rarr; Menor E&deg; oxida no ânodo &rarr; Elétrons sempre fluem do ânodo para o cátodo &rarr; Pilha gera energia (&Delta;E&deg; &gt; 0); Eletrólise consome energia (&Delta;E&deg; &lt; 0) e segue Q = i &middot; t!
           </div>
+        </article>
+
+        <div class="stage-nav-footer">
+          <button type="button" class="btn btn-outline" style="color: var(--navy); border-color: var(--border);" onclick="switchTab('partiu', 25, document.querySelectorAll('.tab-btn')[0])">
+            &larr; Voltar: #partiu
+          </button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('entendeu', 85, document.querySelectorAll('.tab-btn')[2])">
+            Avançar para: E aí, entendeu? &rarr;
+          </button>
         </div>
+      </section>
 
-        <div class="step-footer">
-          <button type="button" class="btn-primary next-step" data-next="problematizacao">Avançar para Problematização →</button>
+      <!-- ================================================================== -->
+      <!-- ETAPA 3: E AÍ, ENTENDEU? (VERIFICAÇÃO FORMATIVA — RIGOR ENEM)      -->
+      <!-- ================================================================== -->
+      <section id="panel-entendeu" class="stage-panel" role="tabpanel">
+        <span class="stage-kicker">Etapa 3 &bull; E aí, entendeu? &bull; Verificação Formativa (Rigor Matriz ENEM)</span>
+        <h2 class="stage-title">E aí, entendeu? Teste seus conhecimentos!</h2>
+        <p class="lead">
+          Resolva os 3 itens autorais calibrados pela Matriz de Referência do ENEM (progressão TRI: Fácil &rarr; Médio &rarr; Difícil). Após selecionar sua resposta, clique em <strong>Conferir Resposta</strong> para receber o diagnóstico pedagógico imediato.
+        </p>
+
+        <!-- QUESTÃO 1 -->
+        <article class="question-card" data-question="q1">
+          <div class="q-meta">
+            <span class="q-tag">Item Autoral</span>
+            <span class="q-tag">C7 / H24</span>
+            <span class="q-tag easy">Nível TRI: Fácil</span>
+            <span class="q-tag">Pilha de Daniell e Cálculo de ddp</span>
+          </div>
+          <h3 class="q-title">Questão 1</h3>
+          <p>
+            Em uma aula experimental de Química em uma escola estadual de Mato Grosso, estudantes montaram uma pilha eletroquímica padrão (25 &deg;C, soluções 1 mol/L) conectando uma placa de zinco metálico imersa em solução de ZnSO<sub>4</sub> a uma placa de cobre metálico imersa em solução de CuSO<sub>4</sub>, interligadas por um fio condutor com voltímetro e por uma ponte salina de KNO<sub>3</sub>.
+          </p>
+          <div class="q-data">
+            Potenciais padrão de redução (E&deg;):<br>
+            Zn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Zn<sub>(s)</sub> &nbsp;&nbsp; E&deg; = &minus;0,76 V<br>
+            Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Cu<sub>(s)</sub> &nbsp;&nbsp; E&deg; = +0,34 V
+          </div>
+          <p><strong>Durante o funcionamento espontâneo dessa pilha, observa-se corretamente que:</strong></p>
+          <ul class="options-list">
+            <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="A"><span><strong>A)</strong> o eletrodo de cobre sofre oxidação, perdendo massa enquanto envia elétrons pelo fio condutor até a placa de zinco.</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="B"><span><strong>B)</strong> a diferença de potencial (ddp) fornecida pela pilha nas condições padrão é de 0,42 V, com o zinco atuando como cátodo.</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="C"><span><strong>C)</strong> os elétrons fluem espontaneamente do eletrodo de zinco (ânodo) para o eletrodo de cobre (cátodo), gerando uma ddp padrão de 1,10 V.</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="D"><span><strong>D)</strong> a ponte salina tem a função de conduzir elétrons diretamente de uma solução para a outra, dispensando o fio metálico externo.</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q1" value="E"><span><strong>E)</strong> a concentração de íons Cu<sup>2+</sup> em solução aumenta progressivamente, intensificando a coloração azul da semicélula de cobre.</span></label></li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-check-q" onclick="checkQuestion('q1')">Conferir Resposta</button>
+          <div class="q-feedback" id="feedback-q1" aria-live="polite"></div>
+        </article>
+
+        <!-- QUESTÃO 2 -->
+        <article class="question-card" data-question="q2">
+          <div class="q-meta">
+            <span class="q-tag">Item Autoral</span>
+            <span class="q-tag">C5 / H18</span>
+            <span class="q-tag medium">Nível TRI: Médio</span>
+            <span class="q-tag">Corrosão e Metal de Sacrifício</span>
+          </div>
+          <h3 class="q-title">Questão 2</h3>
+          <p>
+            Pivôs centrais de irrigação e dutos metálicos de aço (liga majoritariamente de ferro) utilizados em propriedades rurais de Mato Grosso ficam constantemente expostos à umidade e ao oxigênio atmosférico, acelerando a formação de ferrugem. Para ampliar a vida útil dessas estruturas, engenheiros aplicam a proteção catódica, fixando eletricamente placas de um "metal de sacrifício" ao aço. Considere os potenciais padrão de redução (E&deg;):
+          </p>
+          <div class="q-data">
+            Mg<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Mg<sub>(s)</sub> &nbsp;&nbsp; E&deg; = &minus;2,37 V<br>
+            Fe<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Fe<sub>(s)</sub> &nbsp;&nbsp;&nbsp; E&deg; = &minus;0,44 V<br>
+            Sn<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Sn<sub>(s)</sub> &nbsp;&nbsp;&nbsp; E&deg; = &minus;0,14 V<br>
+            Cu<sup>2+</sup><sub>(aq)</sub> + 2e<sup>&minus;</sup> &rarr; Cu<sub>(s)</sub> &nbsp;&nbsp;&nbsp; E&deg; = +0,34 V<br>
+            Ag<sup>+</sup><sub>(aq)</sub> + e<sup>&minus;</sup> &rarr; Ag<sub>(s)</sub> &nbsp;&nbsp;&nbsp;&nbsp; E&deg; = +0,80 V
+          </div>
+          <p><strong>Entre os metais listados, aquele que atua de forma eficiente como metal de sacrifício para proteger a estrutura de ferro e o motivo químico de sua escolha são, respectivamente:</strong></p>
+          <ul class="options-list">
+            <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="A"><span><strong>A)</strong> prata (Ag), pois seu elevado potencial de redução garante que ela perca elétrons preferencialmente, impedindo a corrosão do ferro.</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="B"><span><strong>B)</strong> cobre (Cu), pois forma uma pilha de maior ddp com o ferro na qual o cobre atua como ânodo e o ferro como cátodo.</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="C"><span><strong>C)</strong> estanho (Sn), pois apresenta potencial de redução mais próximo do ferro, anulando completamente qualquer fluxo de elétrons.</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="D"><span><strong>D)</strong> magnésio (Mg), pois possui menor potencial de redução que o ferro, oxidando-se preferencialmente (ânodo) e transformando o ferro em cátodo protegido.</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q2" value="E"><span><strong>E)</strong> magnésio (Mg), pois reage com a água formando uma camada impermeável de ferro metálico que impede o contato da estrutura com o oxigênio.</span></label></li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-check-q" onclick="checkQuestion('q2')">Conferir Resposta</button>
+          <div class="q-feedback" id="feedback-q2" aria-live="polite"></div>
+        </article>
+
+        <!-- QUESTÃO 3 -->
+        <article class="question-card" data-question="q3">
+          <div class="q-meta">
+            <span class="q-tag">Item Autoral</span>
+            <span class="q-tag">C7 / H25 &bull; H26</span>
+            <span class="q-tag hard">Nível TRI: Difícil</span>
+            <span class="q-tag">Eletrólise Ígnea do Alumínio e Lei de Faraday</span>
+          </div>
+          <h3 class="q-title">Questão 3</h3>
+          <p>
+            A obtenção industrial do alumínio metálico (Al, massa molar = 27 g/mol) a partir da bauxita envolve a purificação da alumina (Al<sub>2</sub>O<sub>3</sub>) seguida de sua eletrólise ígnea em cubas eletrolíticas a cerca de 960 &deg;C (processo Hall-Héroult). Nesse processo, no cátodo ocorre a redução dos íons alumínio segundo a semirreação:
+          </p>
+          <div class="q-data">
+            Al<sup>3+</sup><sub>(l)</sub> + 3e<sup>&minus;</sup> &rarr; Al<sub>(l)</sub><br>
+            Dados: corrente elétrica constante i = 96 500 A &nbsp;|&nbsp; tempo t = 100 s &nbsp;|&nbsp; rendimento = 100% &nbsp;|&nbsp; Constante de Faraday F = 96 500 C/mol de e<sup>&minus;</sup>
+          </div>
+          <p><strong>A massa aproximada de alumínio metálico depositada no cátodo durante esse intervalo de tempo e a polaridade desse eletrodo na célula eletrolítica são, respectivamente:</strong></p>
+          <ul class="options-list">
+            <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="A"><span><strong>A)</strong> 900 g e polo positivo (+).</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="B"><span><strong>B)</strong> 900 g e polo negativo (&minus;).</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="C"><span><strong>C)</strong> 2 700 g e polo negativo (&minus;).</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="D"><span><strong>D)</strong> 2 700 g e polo positivo (+).</span></label></li>
+            <li class="option-item"><label class="option-label"><input type="radio" name="q3" value="E"><span><strong>E)</strong> 8 100 g e polo negativo (&minus;).</span></label></li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-check-q" onclick="checkQuestion('q3')">Conferir Resposta</button>
+          <div class="q-feedback" id="feedback-q3" aria-live="polite"></div>
+        </article>
+
+        <div class="stage-nav-footer">
+          <button type="button" class="btn btn-outline" style="color: var(--navy); border-color: var(--border);" onclick="switchTab('borala', 55, document.querySelectorAll('.tab-btn')[1])">
+            &larr; Voltar: Bora lá!
+          </button>
+          <button type="button" class="btn btn-teal" onclick="switchTab('encarte', 100, document.querySelectorAll('.tab-btn')[3])">
+            Ver Encarte Pedagógico &rarr;
+          </button>
         </div>
-      </article>
-    </section>
+      </section>
 
-    <!-- ETAPA 2: Problematização -->
-    <section id="step-problematizacao" class="pack-section" data-step-panel="problematizacao" aria-labelledby="h-prob" hidden>
-      <article class="card">
-        <span class="step-tag">Etapa 2 • Levantamento de Hipóteses</span>
-        <h2 id="h-prob">Problematização: Qual é a sua hipótese científica?</h2>
-        <p>Antes de conferir a teoria, registre suas hipóteses abaixo. Elas serão salvas no seu relatório em PDF para comparação ao final do estudo.</p>
+      <!-- ================================================================== -->
+      <!-- ENCARTE PEDAGÓGICO — GABARITO E ANÁLISE DE DISTRATORES (SEDUC-MT)  -->
+      <!-- ================================================================== -->
+      <section id="panel-encarte" class="stage-panel" role="tabpanel">
+        <span class="stage-kicker">Encarte Pedagógico &bull; Gabarito e Análise de Distratores (SEDUC-MT)</span>
+        <h2 class="stage-title">Resolução Comentada das Questões do Roteiro</h2>
+        <p class="lead">
+          Consulte esta seção após resolver os 3 itens da etapa <em>E aí, entendeu?</em>. Cada questão apresenta a justificativa científica completa do gabarito e o diagnóstico do erro conceitual presente em cada um dos 4 distratores.
+        </p>
 
-        <div class="hypothesis-list">
-          <div class="field">
-            <label for="hyp-1">1. Por que pintar um portão de ferro atrasa a ferrugem, enquanto cascos de navios usam placas de zinco ou magnésio?</label>
-            <textarea id="hyp-1" rows="3" placeholder="Escreva sua hipótese inicial..."></textarea>
-          </div>
-          <div class="field">
-            <label for="hyp-2">2. Ao mergulhar prata escurecida sobre papel alumínio em água morna com sal, ela volta a brilhar. O que ocorreu com os elétrons?</label>
-            <textarea id="hyp-2" rows="3" placeholder="Escreva sua hipótese inicial..."></textarea>
-          </div>
-          <div class="field">
-            <label for="hyp-3">3. O que muda quimicamente entre usar a bateria do celular (descarga) e recarregá-la na tomada (carga)?</label>
-            <textarea id="hyp-3" rows="3" placeholder="Escreva sua hipótese inicial..."></textarea>
-          </div>
+        <!-- Encarte Q1 -->
+        <article class="encarte-card">
+          <h3>Questão 1 — Pilha de Daniell, Fluxo de Elétrons e Cálculo de ddp</h3>
+          <p><strong>Matriz ENEM:</strong> C7 / H24 &nbsp;|&nbsp; <strong>Nível TRI:</strong> Fácil &nbsp;|&nbsp; <strong>Gabarito: Alternativa C</strong></p>
+          <p style="margin-top: 8px;">
+            <strong>Justificativa da Correta (C):</strong> Como E&deg;(Cu<sup>2+</sup>/Cu) = +0,34 V é maior que E&deg;(Zn<sup>2+</sup>/Zn) = &minus;0,76 V, o cobre sofre redução (cátodo) e o zinco sofre oxidação (ânodo). Os elétrons fluem espontaneamente pelo fio condutor do ânodo (Zn) para o cátodo (Cu), gerando &Delta;E&deg; = (+0,34) &minus; (&minus;0,76) = +1,10 V.
+          </p>
+          <ul class="distractor-list">
+            <li><strong>Distrator A (Inversão de ânodo e cátodo):</strong> atribui a oxidação ao cobre, confundindo a espécie de maior potencial de redução com a de maior tendência à oxidação.</li>
+            <li><strong>Distrator B (Erro de sinal na subtração e troca de eletrodos):</strong> soma algebricamente &minus;0,76 + 0,34 = &minus;0,42 V em módulo, esquecendo de inverter o sinal da semirreação de oxidação do zinco.</li>
+            <li><strong>Distrator D (Confusão entre condução iônica e eletrônica):</strong> a ponte salina transporta <em>íons</em> para equilibrar as cargas das soluções, jamais elétrons livres.</li>
+            <li><strong>Distrator E (Inversão do consumo de íons Cu<sup>2+</sup>):</strong> no cátodo, os íons Cu<sup>2+</sup> são consumidos ao se reduzirem a Cu<sub>(s)</sub>; logo, sua concentração diminui e a solução azul fica mais clara.</li>
+          </ul>
+        </article>
+
+        <!-- Encarte Q2 -->
+        <article class="encarte-card">
+          <h3>Questão 2 — Corrosão do Ferro e Proteção Catódica (Metal de Sacrifício)</h3>
+          <p><strong>Matriz ENEM:</strong> C5 / H18 &nbsp;|&nbsp; <strong>Nível TRI:</strong> Médio &nbsp;|&nbsp; <strong>Gabarito: Alternativa D</strong></p>
+          <p style="margin-top: 8px;">
+            <strong>Justificativa da Correta (D):</strong> Para atuar como metal de sacrifício, o metal conectado ao ferro (E&deg; = &minus;0,44 V) deve possuir <strong>menor potencial de redução</strong> (maior facilidade para oxidar). O magnésio (E&deg; = &minus;2,37 V) oxida preferencialmente, assumindo o papel de ânodo de sacrifício enquanto o ferro é forçado a atuar como cátodo protegido.
+          </p>
+          <ul class="distractor-list">
+            <li><strong>Distrator A (Interpretação inversa do E&deg;):</strong> a prata (+0,80 V) tem o maior potencial de redução da tabela; conectada ao ferro, ela aceleraria a oxidação do ferro em vez de protegê-lo.</li>
+            <li><strong>Distrator B (Inversão dos papéis na pilha Fe/Cu):</strong> embora forme uma pilha de alta ddp com o ferro, o cobre (+0,34 V) é o cátodo e o ferro (&minus;0,44 V) seria o ânodo corroído.</li>
+            <li><strong>Distrator C (Falsa neutralização por proximidade de E&deg;):</strong> o estanho (&minus;0,14 V) tem potencial maior que o ferro; havendo contato elétrico e eletrólito, existe ddp (+0,30 V) que acelera a corrosão do ferro.</li>
+            <li><strong>Distrator E (Mecanismo químico incorreto):</strong> a proteção do magnésio é eletroquímica (fornecimento de elétrons como ânodo), e não a formação de uma camada de ferro metálico a partir da reação com a água.</li>
+          </ul>
+        </article>
+
+        <!-- Encarte Q3 -->
+        <article class="encarte-card">
+          <h3>Questão 3 — Eletrólise Ígnea do Alumínio e 1ª Lei de Faraday</h3>
+          <p><strong>Matriz ENEM:</strong> C7 / H25 e H26 &nbsp;|&nbsp; <strong>Nível TRI:</strong> Difícil &nbsp;|&nbsp; <strong>Gabarito: Alternativa B</strong></p>
+          <p style="margin-top: 8px;">
+            <strong>Justificativa da Correta (B):</strong> Pela 1ª Lei de Faraday, Q = i &middot; t = 96 500 A &times; 100 s = 9 650 000 C. Dividindo pela constante de Faraday (96 500 C/mol de e<sup>&minus;</sup>), obtêm-se 100 mol de elétrons. Pela semirreação Al<sup>3+</sup> + 3e<sup>&minus;</sup> &rarr; Al, cada 3 mol de elétrons depositam 1 mol de Al (27 g); logo, m = (100 / 3) &times; 27 g = <strong>900 g</strong>. Em toda célula eletrolítica, o cátodo (onde ocorre a redução do cátion Al<sup>3+</sup>) está ligado ao <strong>polo negativo (&minus;)</strong> do gerador externo.
+          </p>
+          <ul class="distractor-list">
+            <li><strong>Distrator A (Confusão de polaridade Pilha vs. Eletrólise):</strong> acerta o cálculo estequiométrico (900 g), mas atribui ao cátodo o sinal positivo (+), que só vale para pilhas espontâneas.</li>
+            <li><strong>Distrator C (Omissão da razão estequiométrica de 3 elétrons):</strong> multiplica diretamente 100 mol &times; 27 g/mol = 2 700 g, ignorando que cada mol de Al<sup>3+</sup> exige 3 mol de elétrons.</li>
+            <li><strong>Distrator D (Erro duplo: estequiometria + polaridade):</strong> desconsidera os 3 elétrons por átomo de alumínio (2 700 g) e ainda inverte o polo do cátodo na eletrólise (+).</li>
+            <li><strong>Distrator E (Inversão da regra de três):</strong> multiplica por 3 em vez de dividir por 3 (100 &times; 27 &times; 3 = 8 100 g), erro típico ao montar inversamente a proporção 3 mol e<sup>&minus;</sup> : 27 g Al.</li>
+          </ul>
+        </article>
+
+        <div class="stage-nav-footer">
+          <button type="button" class="btn btn-outline" style="color: var(--navy); border-color: var(--border);" onclick="switchTab('entendeu', 85, document.querySelectorAll('.tab-btn')[2])">
+            &larr; Voltar: E aí, entendeu?
+          </button>
+          <button type="button" class="btn btn-teal" onclick="exportToPDF()">
+            Imprimir / Salvar PDF Completo
+          </button>
         </div>
+      </section>
+    </main>
 
-        <div class="step-footer">
-          <button type="button" class="btn-secondary prev-step" data-prev="partiu">← Voltar</button>
-          <button type="button" id="btn-save-hypotheses" class="btn-primary next-step" data-next="borala">Salvar Hipóteses e ir para Bora lá! →</button>
-        </div>
-      </article>
-    </section>
-
-    <!-- ETAPA 3: Bora lá! -->
-    <section id="step-borala" class="pack-section" data-step-panel="borala" aria-labelledby="h-borala" hidden>
-      <article class="card">
-        <span class="step-tag">Etapa 3 • Construção do Conceito Científico</span>
-        <h2 id="h-borala">Bora lá! Entendendo a Eletroquímica na prática</h2>
-
-        <div class="concept-grid">
-          <div class="concept-box">
-            <h3>1. Oxirredução (Redox)</h3>
-            <p><strong>Oxidação:</strong> perda de elétrons (NOX aumenta) → ocorre no <strong>Ânodo</strong>.</p>
-            <p><strong>Redução:</strong> ganho de elétrons (NOX diminui) → ocorre no <strong>Cátodo</strong>.</p>
-            <p class="tip"><strong>Regra prática:</strong> <em>CRAO</em> — Cátodo Reduz, Ânodo Oxida (vale para pilhas e eletrólise!).</p>
-          </div>
-
-          <div class="concept-box">
-            <h3>2. Pilhas vs. Eletrólise</h3>
-            <p><strong>Pilha (Espontânea, ΔE° &gt; 0):</strong> Energia química → elétrica. Ânodo (−) e Cátodo (+).</p>
-            <p><strong>Eletrólise (Não espontânea, ΔE° &lt; 0):</strong> Energia elétrica → química. Ânodo (+) e Cátodo (−).</p>
-            <p class="tip"><strong>Pegadinha ENEM:</strong> O potencial-padrão (V) é intensivo: <strong>nunca</strong> multiplique E° pelos coeficientes da equação!</p>
-          </div>
-
-          <div class="concept-box">
-            <h3>3. Proteção contra Corrosão</h3>
-            <p><strong>Efeito de Barreira:</strong> Tintas ou filmes nanocerâmicos (ZrO₂, Al₂O₃) bloqueiam O₂ e H₂O.</p>
-            <p><strong>Metal de Sacrifício:</strong> Metal com <em>menor</em> E°red (ex.: Zn, Mg) oxida no lugar do ferro.</p>
-          </div>
-        </div>
-
-        <!-- Simulador Interativo de Pilha e Corrosão (Dispara xAPI interacted) -->
-        <section class="simulator-box" aria-labelledby="h-sim" data-h5p-component="interactive-cell-simulator">
-          <h3 id="h-sim">Laboratório Virtual: Simulador de Célula Galvânica e ddp (ΔE°)</h3>
-          <p>Escolha dois pares redox da tabela abaixo para montar uma pilha espontânea e descobrir quem oxida, quem reduz e qual a voltagem gerada:</p>
-
-          <div class="sim-controls">
-            <div class="field">
-              <label for="electrode-a">Semicélula A</label>
-              <select id="electrode-a"></select>
-            </div>
-            <div class="field">
-              <label for="electrode-b">Semicélula B</label>
-              <select id="electrode-b"></select>
-            </div>
-            <div class="field field-action">
-              <button type="button" id="btn-simulate" class="btn-primary">Calcular Pilha</button>
-            </div>
-          </div>
-
-          <div id="sim-output" class="sim-output" aria-live="polite">
-            Selecione dois eletrodos diferentes e clique em <strong>Calcular Pilha</strong>.
-          </div>
-        </section>
-
-        <div class="step-footer">
-          <button type="button" class="btn-secondary prev-step" data-prev="problematizacao">← Voltar</button>
-          <button type="button" class="btn-primary next-step" data-next="entendeu">Ir para E aí, entendeu? →</button>
-        </div>
-      </article>
-    </section>
-
-    <!-- ETAPA 4: E aí, entendeu? (Container H5P + xAPI + PDF Dinâmico) -->
-    <section id="step-entendeu" class="pack-section" data-step-panel="entendeu" aria-labelledby="h-entendeu" hidden>
-      <article class="card">
-        <span class="step-tag">Etapa 4 • Verificação da Aprendizagem (H5P + xAPI)</span>
-        <h2 id="h-entendeu">E aí, entendeu? Desafio ENEM com Análise de Distratores</h2>
-        <p>Resolva as 3 questões oficiais (progressão TRI: Fácil → Médio → Difícil). Após confirmar cada resposta, explore o gabarito comentado e o erro conceitual de cada distrator.</p>
-
-        <!-- Container H5P compatível (renderizado pelo módulo app.js ou player H5P embutido no LMS) -->
-        <div id="h5p-quiz-container"
-             class="h5p-wrapper"
-             data-h5p-content-src="h5p/question-set-semana3.json"
-             data-xapi-component="quiz-enem-semana3">
-        </div>
-
-        <!-- Painel de Desempenho + Exportação PDF Dinâmico + Telemetria xAPI -->
-        <section class="results-panel" aria-labelledby="h-results">
-          <h3 id="h-results">Relatório Formativo e Exportação</h3>
-          <div class="kpi-grid">
-            <div class="kpi">
-              <span class="kpi-label">Questões Respondidas</span>
-              <strong id="kpi-answered">0 / 3</strong>
-            </div>
-            <div class="kpi">
-              <span class="kpi-label">Acertos</span>
-              <strong id="kpi-score">0 / 3 (0%)</strong>
-            </div>
-            <div class="kpi">
-              <span class="kpi-label">Eventos xAPI Registrados</span>
-              <strong id="kpi-xapi-count">0</strong>
-            </div>
-          </div>
-
-          <div class="export-actions">
-            <button type="button" id="btn-export-pdf" class="btn-primary">Gerar PDF Dinâmico do Estudante</button>
-            <button type="button" id="btn-export-xapi" class="btn-secondary">Baixar Log xAPI (.json)</button>
-            <button type="button" id="btn-reset-progress" class="btn-danger">Reiniciar Tentativa</button>
-          </div>
-          <p id="pdf-feedback" class="helper-text" aria-live="polite"></p>
-        </section>
-
-        <div class="step-footer">
-          <button type="button" class="btn-secondary prev-step" data-prev="borala">← Revisar Bora lá!</button>
-        </div>
-      </article>
-    </section>
-
-  </main>
-
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <p>Projeto Pré-Enem Digit@l MT — SEDUC-MT • Atividades Pós-ENEM 2026 (Preparação ENEM 2027)</p>
-      <p>Arquitetura modular REA (HTML5 + CSS3 + ES6 Modules + H5P + xAPI + PDF Dinâmico) • Licenças CC BY-SA 4.0 / MIT</p>
+    <!-- RODAPÉ INSTITUCIONAL -->
+    <footer class="pack-footer">
+      <div class="logos">
+        <img src="assets/biotech_edudesign.png" alt="Bio+Tech EduDesign" />
+        <img src="assets/pre_enem.png" alt="Pré-Enem Digit@l MT" />
+        <img src="assets/gov_mato_grosso.png" alt="Governo do Estado de Mato Grosso" />
+      </div>
+      
+      <div class="footer-links">
+        Acesso interativo: <a href="https://biotech.pro.br/pack-eletroquimica-mt/" target="_blank" rel="noopener">https://biotech.pro.br/pack-eletroquimica-mt/</a>
+        &nbsp;|&nbsp;
+        Repositório: <a href="https://github.com/Bio-Tech-Edu/pack-eletroquimica-mt" target="_blank" rel="noopener">github.com/Bio-Tech-Edu/pack-eletroquimica-mt</a>
+      </div>
+      <p class="footer-tech">
+        Arquitetura educacional aberta em HTML5, CSS3, JavaScript (ES6+) com integração xAPI/H5P &bull; Código: MIT | Conteúdo: CC BY-SA 4.0.
+      </p>
+    </footer>
     </div>
-  </footer>
 
+  <script src="js/app.js"></script>
 </body>
 </html>
